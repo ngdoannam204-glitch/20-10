@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đếm ngược đến 20/10 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffd6e7, #ffeff6);
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #d63384;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2em;
+      font-weight: 700;
+      text-shadow: 0 0 10px #fff;
+      animation: fadeIn 2s ease;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 0 20px rgba(255, 128, 171, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .countdown div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #c2185b;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .countdown span {
+      font-size: 2em;
+      color: #d81b60;
+    }
+
+    #message {
+      display: none;
+      font-size: 1.5em;
+      margin-top: 30px;
+      color: #b0003a;
+      font-weight: 600;
+      animation: fadeIn 3s ease;
+    }
+
+    #musicBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ffb6c1;
+      color: #a0005a;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+      transition: 0.3s;
+      font-size: 1em;
+    }
+    #musicBtn:hover {
+      background-color: #ff80a0;
+      transform: scale(1.05);
+    }
+
+    /* Hiệu ứng trái tim bay */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: floatUp 6s linear forwards;
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-120vh) rotate(45deg) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Đếm ngược đến ngày 20/10 💕</h1>
+  <div class="countdown">
+    <div><span id="days">00</span><small>NGÀY</small></div>
+    <div><span id="hours">00</span><small>GIỜ</small></div>
+    <div><span id="minutes">00</span><small>PHÚT</small></div>
+    <div><span id="seconds">00</span><small>GIÂY</small></div>
+  </div>
+
+  <button id="musicBtn">🎵 Bật nhạc nền</button>
+  <div id="message">💖 Chúc bạn có một ngày 20/10 thật hạnh phúc, xinh đẹp và tràn ngập yêu thương! 💐</div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/05/audio_73ce62f3a2.mp3?filename=romantic-piano-melody-141403.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+  const targetDate = new Date("2025-10-20T00:00:00").getTime();
+  const message = document.getElementById("message");
+  const countdown = document.querySelector(".countdown");
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  music.volume = 0.5;
+  let playing = false;
+  let timerStarted = false;
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.background = `rgba(255, ${100 + Math.random()*100}, ${150 + Math.random()*50}, 0.9)`;
+    heart.style.animationDuration = 5 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 400);
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+      clearInterval(window.timer);
+      countdown.style.display = "none";
+      message.style.display = "block";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+  }
+
+  function startCountdown() {
+    if (!timerStarted) {
+      updateCountdown();
+      window.timer = setInterval(updateCountdown, 1000);
+      timerStarted = true;
+    }
+  }
+
+  // Cho phép đồng hồ bắt đầu khi chạm lần đầu (fix Safari/iOS)
+  document.addEventListener("touchstart", startCountdown, { once: true });
+  document.addEventListener("click", startCountdown, { once: true });
+
+  // Nút nhạc
+  btn.addEventListener("click", () => {
+    startCountdown(); // đảm bảo bắt đầu luôn
+    if (!playing) {
+      music.play().then(() => {
+        btn.textContent = "⏸️ Tắt nhạc";
+        playing = true;
+      }).catch(() => {
+        alert("⚠️ Trình duyệt chặn phát tự động, hãy nhấn lại nút!");
+      });
+    } else {
+      music.pause();
+      btn.textContent = "🎵 Bật nhạc nền";
+      playing = false;
+    }
+  });
+  </script>
+	<script>
+const countdownDate = new Date("2025-10-20T00:00:00").getTime();
+let timerStarted = false;
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = countdownDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML = "💖 Chúc mừng ngày 20.10 💖";
+    clearInterval(window.timer);
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    `${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây 💕`;
+}
+
+// ⚙️ Khởi động đếm ngược trên máy tính hoặc sau khi chạm (điện thoại)
+function startCountdown() {
+  if (!timerStarted) {
+    timerStarted = true;
+    updateCountdown();
+    window.timer = setInterval(updateCountdown, 1000);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", startCountdown); // PC
+document.addEventListener("touchstart", startCountdown); // Mobile
+</script>
+
+</body>
+</html>
